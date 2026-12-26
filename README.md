@@ -1,183 +1,132 @@
 # Dev Interview Preparation
 
-A React application (Vite 5) built as a clone of [devinterview.io](https://devinterview.io), containerised with Docker and Docker Compose.
+A React single-page app for practicing technical interview questions across 25+ topics. It uses Firebase Authentication for sign-in and Cloud Firestore for topics, questions, users, and private notes.
 
-**26 topics · 130 curated Q&A · Progress tracking · Fully dark-themed**
+**Live site:** [dev-interview-preparation.web.app](https://dev-interview-preparation.web.app/)
 
----
+## Run the project
 
-## Project Structure
-
-```
-interview-questions/
-├── client/                         # Vite 5 + React source
-│   ├── src/
-│   │   ├── components/             # Header, TopicCard
-│   │   ├── data/                   # categories.js, questions.js (dummy → Firebase later)
-│   │   ├── hooks/                  # useProgress (localStorage)
-│   │   └── pages/                  # HomePage, TopicPage
-│   └── vite.config.js
-├── docker/
-│   └── client/
-│       ├── Dockerfile              # Multi-stage: base → dev | base → build → production
-│       └── nginx.conf
-├── .env  /  .env.example
-├── docker-compose.yml              # Production (nginx)
-└── docker-compose.dev.yml          # Development (hot-reload)
-```
-
----
-
-## Docker — one command always
+From the project root, start the app with Docker Compose:
 
 ```bash
 docker compose up --build
 ```
 
-Switch by editing `.env`:
-
-| Mode | `.env` |
-|---|---|
-| **Development** | `COMPOSE_FILE=docker-compose.yml:docker-compose.dev.yml` · `WEB_HTTP_PUBLISH_PORT=3000` |
-| **Production** | `COMPOSE_FILE=docker-compose.yml` · `WEB_HTTP_PUBLISH_PORT=80` |
-
----
-
-## Local Dev (without Docker)
+Compose reads its file selection and settings from the root `.env` file. To get started, copy the example and check the development settings:
 
 ```bash
-cd client && npm install && npm run dev
-# → http://localhost:3000
+cp .env.example .env
 ```
 
----
+With the development settings below, open [http://localhost:3000](http://localhost:3000). Stop the app with `Ctrl+C`; run `docker compose down` to remove its container.
 
-## Site Analysis — devinterview.io Reference
+## Development with Docker
 
-### Design System
+The development Compose file runs Vite with hot reload. In the root `.env`, use:
 
-| Token | Value |
-|---|---|
-| Page background | `#060d1f` — very dark navy |
-| Nav background | `#08112b` |
-| Card background | `#0d1526` |
-| Card hover | `#121d35` |
-| Accent | `#6366f1` (indigo) |
-| Green (progress) | `#10b981` |
-| Primary text | `#e8edf5` |
-| Secondary text | `#8b9ab5` |
-| Muted text | `#4a5568` |
-| Border | `rgba(255,255,255,0.07)` |
-| Border radius | 10px card, 16px large, 9999px pill |
-| Font | Inter (Google Fonts) |
-| Tech icons | devicons CDN v2.16.0 |
-
-### Pages
-
-**Home (`/`)**
-- Sticky header: `</>` logo + site name, GitHub link, Sign In, Get Pro
-- Hero: badge · large title · subtitle · search bar · stats row
-- Category filter tabs: All | Frontend | Backend | Languages | Database | DevOps
-- Responsive topic grid (`auto-fill minmax(155px, 1fr)`)
-- Footer
-
-**Topic (`/topic/:topicId`)**
-- Back button
-- Topic header: devicon + name + question count + animated progress bar
-- Numbered accordion question list
-- Each question: read indicator · question text · difficulty badge · chevron
-- Answer rendered as Markdown (code blocks, lists, tables)
-- "Mark as done" button — persisted in localStorage
-- Completion banner when all questions are done
-
-### Key UX Patterns
-
-- **Progress tracking** — `localStorage` key `dip_read_questions` → `{ [questionId]: true }`
-- **Category filter + search** — AND logic, both active simultaneously
-- **Topic cards** — coloured accent bar on hover / if started; progress bar at bottom when started
-- **Difficulty badges** — Beginner (green), Intermediate (amber), Advanced (red)
-
-### Data Architecture
-
-```
-categories.js       — id, name, category, devicon, color, questionsCount
-questions.js    — { [topicId]: [{ id, question, difficulty, answer }] }
-useProgress.js  — localStorage read/write with React state sync
+```dotenv
+COMPOSE_FILE=docker-compose.dev.yml
+WEB_HTTP_PUBLISH_PORT=3000
 ```
 
-### Planned Features
+Select **only** `docker-compose.dev.yml` for development; do not include `docker-compose.yml`. The dev file is a complete Compose configuration and does not need the production file. The root `.env.example` also lists the `VITE_FIREBASE_*` settings that the app needs; fill those in with the Firebase web app configuration.
 
-- [ ] Firebase Firestore for topics and questions
-- [ ] Firebase Auth (Google sign-in)
-- [ ] Per-user cloud progress sync
-- [ ] Bookmarks / favourites
-- [ ] Full-text search across question bodies
-- [ ] Filter by difficulty
-- [ ] Dark / light theme toggle
----
-## 🎨 Site Analysis — devinterview.io Reference
-> Internal notes for building a faithful clone.
-### Design System
-| Token | Value |
-|---|---|
-| Page background | `#060d1f` — very dark navy |
-| Nav background | `#08112b` — slightly lighter |
-| Card background | `#0d1526` — dark card |
-| Card hover | `#121d35` |
-| Accent | `#6366f1` (indigo) |
-| Green (progress) | `#10b981` |
-| Primary text | `#e8edf5` |
-| Secondary text | `#8b9ab5` |
-| Muted text | `#4a5568` |
-| Border | `rgba(255,255,255,0.07)` |
-| Border radius | 10px (card), 16px (large), 9999px (pill) |
-| Font | Inter (Google Fonts) |
-| Tech icons | devicons CDN v2.16.0 |
-### Pages
-1. **Home** (`/`)
-   - Sticky header: logo (`</>` icon + name), GitHub link, Sign In, Get Pro
-   - Hero: badge · large title · subtitle · search bar · stats row
-   - Category filter tabs: All | Frontend | Backend | Languages | Database | DevOps
-   - Responsive topic grid (a---
-## 🎨 Site Analysis — devinterview.io Reference
-> Internal notes for building a T##ic> Internal notes for building a faithful clone.
-## N### Design System
-| Token | Value |
-|---|---|
-ac| Token | Value  i|---|---|
-| Pageti| Page b·| Nav background | `#08112b` — slightly lighter a| Card background | `#0d1526` — dark card |
-| Ca a| Card hover | `#121d35` |
-| Accent | `#6366
-#| Accent | `#6366f1` (indog| Green (progress) | `#10b981`ag| Primary text | `#e8edf5` |
-| re| Secondary text | `#8b9ab5
--| Muted text | `#4a5568` |
-|  ? Border | `rgba(255,255,ly| Border radius | 10px (card), 16px co| Font | Inter (Google Fonts) |
-| Tech icons | devicons CDNss| Tech icons | devicons CDN v2 *### Pages
-1. **Home** (`/`)
-   - Stire1. **Homer   - Sticky head A   - Hero: badge · large title · subtitle · search bar · stats row
-   op   - Category filter tabs: All | Frontend | Backend | Languages | Datre   - Responsive topic grid (a---
-## 🎨 Site Analysis — devinterview.io Referenor## 🎨 Site Analysis — devinec> Internal notes for building a T##ic> Internal nodi## N### Design System
-| Token | Value |
-|---|---|
-ac| Token | Value  i|---|---|
-| Pto| Token | Value |
-|-??---|---|
-ac| To]:ac| Toke``| Pageti| Page b·| Nav backre| Ca a| Card hover | `#121d35` |
-| Accent | `#6366
-#| Accent | `#6366f1` (indog| Green (progress) | `#10b981`ag| cl| Accent | `#6366
-#| Accent | `ks#| Accent | `#63[ | re| Secondary text | `#8b9ab5
--| Muted text | `#4a5568` |
-|  ? Border | `rgba(255,25e
--| Mtail -5 /Users/sayedyeaminarafat/Projects/Personal/interview-questions/README.md 2>&1
-echo "=== .env ===" && cat /Users/sayedyeaminarafat/Projects/Personal/interview-questions/.env
-echo ""
-echo "=== docker-compose.dev.yml ===" && cat /Users/sayedyeaminarafat/Projects/Personal/interview-questions/docker-compose.dev.yml
-echo ""
-echo "=== vite.config.js ===" && cat /Users/sayedyeaminarafat/Projects/Personal/interview-questions/client/vite.config.js
-cat /Users/sayedyeaminarafat/Projects/Personal/interview-questions/.env && echo "---" && cat /Users/sayedyeaminarafat/Projects/Personal/interview-questions/docker-compose.dev.yml 2>&1
-head -5 /Users/sayedyeaminarafat/Projects/Personal/interview-questions/.env 2>&1
-ls /Users/sayedyeaminarafat/Projects/Personal/interview-questions/ 2>&1; echo "exit:$?"
-node --input-type=module < /Users/sayedyeaminarafat/Projects/Personal/interview-questions/client/src/data/questions.js 2>&1 | head -20
-cd /Users/sayedyeaminarafat/Projects/Personal/interview-questions/client && node -e "import('./src/data/questions.js').then(() => console.log('OK')).catch(e => console.error(e.message, 'line', e.stack?.split('\n')[1]))" 2>&1
-cd /Users/sayedyeaminarafat/Projects/Personal/interview-questions/client && npm run build 2>&1
-cd /Users/sayedyeaminarafat/Projects/Personal/interview-questions/client && npm run build 2>&1
+After updating `.env`, run `docker compose up --build` from the project root. Vite serves the app at `http://localhost:3000` (or the port set by `WEB_HTTP_PUBLISH_PORT`).
+
+### Run without Docker
+
+Install dependencies and start Vite from the client directory:
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+For local Firebase configuration, put the `VITE_FIREBASE_*` values in `client/.env.local`.
+
+## Production deployment
+
+The production site is hosted on **Firebase Hosting** and uses **Cloud Firestore**:
+
+https://dev-interview-preparation.web.app/
+
+Before deploying, install the Firebase CLI, sign in with `firebase login`, and make sure the CLI is targeting the `dev-interview-preparation` project. Set the Firebase web app values in `client/.env.production`; Vite includes these values in the production bundle.
+
+Build the client, then deploy from the repository root:
+
+```bash
+cd client
+npm run build
+cd ..
+firebase deploy
+```
+
+The build output is written to `client/dist`, which Firebase Hosting serves. The root `firebase.json` also configures Firestore rules and indexes for deployment.
+
+## Features
+
+- Browse topics and filter/search the topic list.
+- Read Markdown-formatted questions and answers, with difficulty labels.
+- Track completed questions in browser local storage.
+- Sign in with Google to save private notes per question.
+- Use the protected `/admin` area to manage topics and questions.
+- Switch between dark and light themes.
+
+## Technology
+
+| Area | Technology |
+| --- | --- |
+| Frontend | React 18, React Router 7 |
+| Development/build | Vite 5 |
+| Styling | CSS with custom properties |
+| Authentication | Firebase Authentication |
+| Data | Cloud Firestore |
+| Hosting | Firebase Hosting |
+| Container development | Docker Compose and Vite HMR |
+
+## Firebase and access
+
+The app's Firebase client configuration is read from `VITE_FIREBASE_*` environment variables. These are client-side values included in the browser bundle; never put server credentials or private secrets in them.
+
+Firestore has four root collections:
+
+| Collection | Purpose |
+| --- | --- |
+| `topics` | Topic cards and question counts |
+| `questions` | Questions, answers, difficulty, and topic references |
+| `users` | User profiles and roles |
+| `notes` | Private per-user notes, keyed by user and question |
+
+Topics and questions are publicly readable and writable only by admins. Notes are restricted to their owner by `firestore.rules`. Google sign-in creates a regular user profile; an admin must be provisioned manually in Firebase Authentication and Firestore with `role: "admin"` on their `users/{uid}` document.
+
+## Project layout
+
+```text
+.
+├── client/
+│   ├── src/
+│   │   ├── components/     # Shared UI, including header and note editor
+│   │   ├── contexts/       # Authentication context
+│   │   ├── hooks/          # Firestore data, progress, notes, and theme
+│   │   ├── lib/            # Firebase client setup
+│   │   └── pages/          # Public pages and admin screens
+│   └── vite.config.js
+├── docker/client/          # Multi-stage Dockerfile and nginx config
+├── scripts/                # Firestore maintenance scripts
+├── docker-compose.yml      # Production-style local nginx container
+├── docker-compose.dev.yml  # Development Vite container with hot reload
+├── firebase.json           # Hosting, Firestore rules, and indexes config
+└── firestore.rules         # Firestore access control
+```
+
+## Useful commands
+
+| Command | Run from | Purpose |
+| --- | --- | --- |
+| `docker compose up --build` | Project root | Build and run the selected Compose configuration |
+| `docker compose down` | Project root | Stop and remove the Compose container |
+| `npm run dev` | `client/` | Start the local Vite development server |
+| `npm run build` | `client/` | Build the production bundle into `client/dist` |
+| `npm run lint` | `client/` | Run ESLint |
+| `npm run sync-counts` | Project root | Reconcile topic question counts with Firestore |
