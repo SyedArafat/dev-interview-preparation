@@ -36,6 +36,38 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // ── Practice mode (spaced repetition) ───────────────────
+    // Owner-only; subcollections are matched separately from users/{uid},
+    // so the users rules above stay unchanged.
+    match /users/{uid}/reviews/{questionId} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly([
+             'topicId', 'due', 'stability', 'difficulty', 'elapsed_days', 'scheduled_days',
+             'learning_steps', 'reps', 'lapses', 'state', 'last_review', 'questionUpdatedAt'
+           ])
+        && request.resource.data.keys().hasAll(['topicId', 'due', 'stability', 'difficulty', 'reps', 'lapses', 'state'])
+        && request.resource.data.topicId is string
+        && request.resource.data.due is timestamp
+        && request.resource.data.stability is number
+        && request.resource.data.difficulty is number
+        && request.resource.data.reps is int && request.resource.data.reps >= 0
+        && request.resource.data.lapses is int && request.resource.data.lapses >= 0
+        && request.resource.data.state in [0, 1, 2, 3];
+    }
+
+    match /users/{uid}/practice/{docId} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && docId == 'stats'
+        && request.resource.data.keys().hasOnly([
+             'day', 'newToday', 'reviewedToday', 'streak', 'lastPracticeDay', 'nextDue'
+           ])
+        && request.resource.data.newToday is int && request.resource.data.newToday >= 0
+        && request.resource.data.reviewedToday is int && request.resource.data.reviewedToday >= 0
+        && request.resource.data.streak is int && request.resource.data.streak >= 0;
+    }
+
     // ── Notes ────────────────────────────────────────────────
     // Each note doc ID is `{userId}_{questionId}`
     // Only the owner can read, write, or delete their own notes

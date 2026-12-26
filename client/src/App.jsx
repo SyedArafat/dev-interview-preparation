@@ -6,6 +6,7 @@ import HomePage from './pages/HomePage'
 import TopicPage from './pages/TopicPage'
 import LoginPage from './pages/LoginPage'
 import ProfilePage from './pages/ProfilePage'
+import PracticePage from './pages/practice/PracticePage'
 import AdminLayout from './pages/admin/AdminLayout'
 import AdminDashboard from './pages/admin/AdminDashboard'
 import AddTopic from './pages/admin/AddTopic'
@@ -27,6 +28,7 @@ function App() {
         <Route path="/topic/:topicId" element={<TopicPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/practice" element={<PracticePage />} />
 
         {/* Admin routes — guarded by AdminRoute */}
         <Route path="/admin" element={<AdminRoute />}>

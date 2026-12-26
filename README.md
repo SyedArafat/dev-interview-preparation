@@ -74,6 +74,7 @@ The build output is written to `client/dist`, which Firebase Hosting serves. The
 - Sign in with Google to save private notes per question.
 - Use the protected `/admin` area to manage topics and questions.
 - Switch between dark and light themes.
+- Practice mode (`/practice`, Google sign-in required): spaced-repetition flashcards (FSRS). Recall first, reveal the answer, then rate Again/Hard/Good/Easy; missed cards return sooner. Progress and streaks are saved per user in Firestore.
 
 ## Technology
 
@@ -99,6 +100,8 @@ Firestore has four root collections:
 | `questions` | Questions, answers, difficulty, and topic references |
 | `users` | User profiles and roles |
 | `notes` | Private per-user notes, keyed by user and question |
+
+Practice mode also stores per-user subcollections under `users/{uid}`: `reviews/{questionId}` (FSRS card state) and `practice/stats` (streak and daily counters). They are owner-only; deploy `firestore.rules` (`firebase deploy --only firestore:rules`) after pulling this feature.
 
 Topics and questions are publicly readable and writable only by admins. Notes are restricted to their owner by `firestore.rules`. Google sign-in creates a regular user profile; an admin must be provisioned manually in Firebase Authentication and Firestore with `role: "admin"` on their `users/{uid}` document.
 
@@ -129,6 +132,7 @@ Topics and questions are publicly readable and writable only by admins. Notes ar
 | `docker compose up --build` | Project root | Build and run the selected Compose configuration |
 | `docker compose down` | Project root | Stop and remove the Compose container |
 | `npm run dev` | `client/` | Start the local Vite development server |
+| `npm test` | `client/` | Run unit tests (Vitest) |
 | `npm run build` | `client/` | Build the production bundle into `client/dist` |
 | `npm run lint` | `client/` | Run ESLint |
 | `npm run sync-counts` | Project root | Reconcile topic question counts with Firestore |

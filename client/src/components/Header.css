@@ -71,6 +71,12 @@
   transition: color var(--transition), background var(--transition);
 }
 
+.header__nav-link--practice { position: relative; }
+.header__due-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--yellow);
+}
+
 .header__nav-link:hover {
   color: var(--text-primary);
   background: var(--border);
@@ -315,6 +321,7 @@
 @media (max-width: 480px) {
   .header__logo-text { font-size: 0.9rem; }
   .header__nav-link span { display: none; }
+  .header__nav-link .header__due-dot { display: block; }
   .header__btn-pro { padding: 6px 13px; font-size: 0.8rem; }
 }
 
