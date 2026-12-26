@@ -267,6 +267,7 @@ TopicPage ──► QuestionItem list (expandable)
 | `/topic/:topicId` | `TopicPage` | public | Question list, progress, notes |
 | `/login` | `LoginPage` | public (redirect to /admin if already admin) | Admin email/password login |
 | `/profile` | `ProfilePage` | public (shows sign-in prompt if unauthed) | Edit profile, view all notes |
+| `/practice` | `PracticePage` | public route, shows Google sign-in prompt if unauthed | Spaced-repetition practice (setup → session → summary) |
 | `/admin` | `AdminDashboard` | `AdminRoute` (admin only) | Dashboard: counts + action tiles |
 | `/admin/topics/new` | `AddTopic` | `AdminRoute` | Create a new topic |
 | `/admin/questions/new` | `AddQuestion` | `AdminRoute` | Create a new question with MD editor |
@@ -505,3 +506,15 @@ Firebase MCP is configured at `~/.config/github-copilot/intellij/mcp.json`:
 
 
 `firebase experimental:mcp` starts a local MCP (Model Context Protocol) server that exposes Firebase tools — Firestore read/write, Auth management, rule deployment — to AI assistants like GitHub Copilot via stdio. This is how Copilot can directly query/modify Firestore from the editor.
+
+---
+
+## Practice Mode
+
+Spaced-repetition flashcards using FSRS (`ts-fsrs`). Design: `docs/superpowers/specs/2026-12-26-practice-mode-design.md`.
+
+- **Data (subcollections of `users/{uid}`, owner-only rules):** `reviews/{questionId}` (FSRS card state, `topicId`, `questionUpdatedAt`) and `practice/stats` (`day`, `newToday`, `reviewedToday`, `streak`, `lastPracticeDay`, `nextDue`).
+- **Pure logic (unit-tested, `npm test` in `client/`):** `lib/scheduler.js` (FSRS wrapper), `lib/practiceQueue.js` (due/new/weak queue, interleaving, stale-on-edit reset), `lib/practiceStats.js` (streak, daily cap), `lib/reviewCodec.js` (Firestore ↔ card).
+- **Hooks:** `useAllQuestions` (one cached read of all active questions per tab), `useReviews` (load + batched save), `usePracticeSession` (session state machine; flushes every 10 ratings and at the end; cards rated Again are re-queued), `usePracticeStatus` (header due dot, one stats read).
+- **UI:** `pages/practice/` — `PracticePage` (auth gate, data loading), `PracticeSetup`, `PracticeSession`, `PracticeSummary`, `Practice.css`.
+- "Redo missed" is extra practice and does not write to Firestore.

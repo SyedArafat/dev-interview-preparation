@@ -1,8 +1,9 @@
 import { useState, useRef, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Sun, Moon, LogOut, ChevronDown, UserCircle } from 'lucide-react'
+import { Sun, Moon, LogOut, ChevronDown, UserCircle, Brain } from 'lucide-react'
 import { useTheme } from '../hooks/useTheme'
 import { useAuth } from '../contexts/AuthContext'
+import { usePracticeStatus } from '../hooks/usePracticeStatus'
 import './Header.css'
 
 // Simple GitHub mark SVG (no external dependency)
@@ -114,6 +115,7 @@ function UserMenu({ user, signOut }) {
 function Header() {
   const { theme, toggleTheme }          = useTheme()
   const { user, loading, signInWithGoogle, signOut } = useAuth()
+  const hasDue = usePracticeStatus(user?.uid)
 
   return (
     <header className="header">
@@ -126,6 +128,12 @@ function Header() {
         </Link>
 
         <nav className="header__nav">
+          <Link to="/practice" className="header__nav-link header__nav-link--practice">
+            <Brain size={16} />
+            <span>Practice</span>
+            {hasDue && <span className="header__due-dot" aria-label="Reviews due" />}
+          </Link>
+
           <a
             href="https://github.com"
             target="_blank"
