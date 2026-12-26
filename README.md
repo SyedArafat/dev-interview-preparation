@@ -18,7 +18,7 @@ Compose reads its file selection and settings from the root `.env` file. To get 
 cp .env.example .env
 ```
 
-With the development settings below, open [http://localhost:3000](http://localhost:3000). Stop the app with `Ctrl+C`; run `docker compose down` to remove its container.
+With the development settings below, open [http://localhost:4444](http://localhost:4444). Stop the app with `Ctrl+C`; run `docker compose down` to remove its container.
 
 ## Development with Docker
 
@@ -26,12 +26,12 @@ The development Compose file runs Vite with hot reload. In the root `.env`, use:
 
 ```dotenv
 COMPOSE_FILE=docker-compose.dev.yml
-WEB_HTTP_PUBLISH_PORT=3000
+WEB_HTTP_PUBLISH_PORT=4444
 ```
 
 Select **only** `docker-compose.dev.yml` for development; do not include `docker-compose.yml`. The dev file is a complete Compose configuration and does not need the production file. The root `.env.example` also lists the `VITE_FIREBASE_*` settings that the app needs; fill those in with the Firebase web app configuration.
 
-After updating `.env`, run `docker compose up --build` from the project root. Vite serves the app at `http://localhost:3000` (or the port set by `WEB_HTTP_PUBLISH_PORT`).
+After updating `.env`, run `docker compose up --build` from the project root. Vite serves the app at `http://localhost:4444` (or the port set by `WEB_HTTP_PUBLISH_PORT`).
 
 ### Run without Docker
 
@@ -61,6 +61,8 @@ npm run build
 cd ..
 firebase deploy
 ```
+
+Production Firebase deployments (Firebase Hosting and Firestore) use the Firebase/Google account `zi****@g***.com`. Sign in to the Firebase CLI with this account (`firebase login`) before running `firebase deploy`.
 
 The build output is written to `client/dist`, which Firebase Hosting serves. The root `firebase.json` also configures Firestore rules and indexes for deployment.
 
