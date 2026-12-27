@@ -3,6 +3,7 @@ import {
   onAuthStateChanged,
   signInWithEmailAndPassword,
   signInWithPopup,
+  signInWithRedirect,
   signOut as firebaseSignOut,
 } from 'firebase/auth'
 import {doc, getDoc, serverTimestamp, setDoc} from 'firebase/firestore'
@@ -55,7 +56,11 @@ export function AuthProvider({ children }) {
   }, [])
 
   const signIn         = (email, password) => signInWithEmailAndPassword(auth, email, password)
-  const signInWithGoogle = ()              => signInWithPopup(auth, googleProvider)
+  // Popups are unreliable in installed iOS PWAs, so use a full-page redirect there
+  const isStandalone = () =>
+    window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches
+  const signInWithGoogle = () =>
+    isStandalone() ? signInWithRedirect(auth, googleProvider) : signInWithPopup(auth, googleProvider)
   const signOut        = ()                => firebaseSignOut(auth)
 
   return (

@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react'
+import { useState, useCallback } from 'react'
 import { Loader2, Brain } from 'lucide-react'
 import Header from '../../components/Header'
 import { useAuth } from '../../contexts/AuthContext'
@@ -40,18 +40,8 @@ function PracticeApp({ user }) {
   }, [])
 
   const error = topicsError || questionsError || reviewsError
-  useEffect(() => {
-    if (error) console.error('Practice mode failed to load:', error)
-  }, [error])
-
   if (error) {
-    return (
-      <p className="practice-error">
-        {error.code === 'permission-denied'
-          ? "Firestore denied access to your practice data. The practice rules in firestore.rules need to be deployed (firebase deploy --only firestore:rules)."
-          : `Couldn't load practice data${error.code ? ` (${error.code})` : ''}. Check your connection and try again.`}
-      </p>
-    )
+    return <p className="practice-error">Couldn&apos;t load practice data. Check your connection and try again.</p>
   }
   if (topicsLoading || questionsLoading || reviewsLoading) return <Loading />
 

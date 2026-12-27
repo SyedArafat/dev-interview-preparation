@@ -211,3 +211,13 @@ h1, h2, h3, h4 {
 .answer-body tr:nth-child(even) td {
   background: rgba(99, 102, 241, 0.04);
 }
+
+/* ── Mobile / installed-app polish ─────────────────────── */
+html { -webkit-text-size-adjust: 100%; }
+body { -webkit-tap-highlight-color: transparent; }
+
+@media (max-width: 640px) {
+  /* 16px inputs stop iOS Safari zooming the page on focus */
+  input, textarea, select { font-size: 16px !important; }
+  button, a { touch-action: manipulation; }
+}

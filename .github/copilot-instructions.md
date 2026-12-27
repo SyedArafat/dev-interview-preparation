@@ -518,3 +518,13 @@ Spaced-repetition flashcards using FSRS (`ts-fsrs`). Design: `docs/superpowers/s
 - **Hooks:** `useAllQuestions` (one cached read of all active questions per tab), `useReviews` (load + batched save), `usePracticeSession` (session state machine; flushes every 10 ratings and at the end; cards rated Again are re-queued), `usePracticeStatus` (header due dot, one stats read).
 - **UI:** `pages/practice/` — `PracticePage` (auth gate, data loading), `PracticeSetup`, `PracticeSession`, `PracticeSummary`, `Practice.css`.
 - "Redo missed" is extra practice and does not write to Firestore.
+
+---
+
+## PWA & Mobile
+
+- Installable PWA via `vite-plugin-pwa` (config in `client/vite.config.js`; manifest + `sw.js` are generated at build, auto-update). Icons live in `client/public/` (`icon.svg` is the source; PNGs are 192/512/maskable/apple-touch). `firebase.json` serves `sw.js` and the manifest with `no-cache`.
+- iOS meta tags and `viewport-fit=cover` are in `client/index.html`; the header uses `env(safe-area-inset-top)`.
+- `components/BottomNav` is a mobile-only (≤640px) tab bar (Home / Practice / Profile). It is hidden on `/admin`. The header hides Practice/GitHub/Get Pro at that width.
+- Google sign-in uses `signInWithRedirect` in standalone (installed) mode and `signInWithPopup` otherwise (`AuthContext`).
+- Inputs are 16px on mobile to prevent iOS zoom. Check new pages at 390px for horizontal overflow.
