@@ -1,0 +1,46 @@
+.bottom-nav { display: none; }
+
+@media (max-width: 640px) {
+  .bottom-nav {
+    display: flex;
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 90;
+    background: var(--bg-nav);
+    border-top: 1px solid var(--border);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .bottom-nav__item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 56px;
+    color: var(--text-muted);
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .bottom-nav__item.active { color: var(--accent-hover); }
+
+  .bottom-nav__icon { position: relative; display: inline-flex; }
+
+  .bottom-nav__dot {
+    position: absolute;
+    top: -2px; right: -4px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #f59e0b;
+    border: 2px solid var(--bg-page);
+    box-sizing: content-box;
+  }
+
+  /* Keep content clear of the tab bar */
+  body { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
+}
