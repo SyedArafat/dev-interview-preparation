@@ -76,6 +76,10 @@ The build output is written to `client/dist`, which Firebase Hosting serves. The
 - Switch between dark and light themes.
 - Practice mode (`/practice`, Google sign-in required): spaced-repetition flashcards (FSRS). Recall first, reveal the answer, then rate Again/Hard/Good/Easy; missed cards return sooner. Progress and streaks are saved per user in Firestore.
 
+## Install on your phone (PWA)
+
+Open the deployed site in Safari on iPhone, tap Share, then **Add to Home Screen**. On Android/desktop Chrome use **Install app**. The app updates itself after each deploy.
+
 ## Technology
 
 | Area | Technology |

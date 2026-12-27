@@ -255,3 +255,24 @@
 
 @keyframes spin { to { transform: rotate(360deg); } }
 
+/* ── Mobile ── */
+@media (max-width: 640px) {
+  .note-editor { margin-top: 16px; border-radius: 12px; }
+  .note-editor__toggle { min-height: 46px; padding: 0 14px; font-size: 0.85rem; }
+  .note-editor__toggle:active { background: var(--bg-card); }
+  .note-editor__preview { max-width: 38vw; }
+  .note-editor__body { padding: 12px; }
+
+  .note-editor__textarea { font-size: 16px; } /* prevents iOS focus zoom */
+
+  .note-editor__hint { display: none; } /* keyboard shortcut, no use on touch */
+  .note-editor__save-btn {
+    flex: 1;
+    justify-content: center;
+    min-height: 44px;
+    font-size: 0.88rem;
+    border-radius: 10px;
+  }
+  .note-editor__google-btn { min-height: 44px; padding: 0 20px; }
+}
+

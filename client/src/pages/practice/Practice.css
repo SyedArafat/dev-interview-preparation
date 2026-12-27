@@ -227,3 +227,8 @@ kbd {
 }
 
 .practice-signin .practice-start { align-self: center; min-width: 260px; }
+
+@media (max-width: 640px) {
+  /* Sit above the bottom tab bar */
+  .practice-rate { bottom: calc(56px + env(safe-area-inset-bottom) + 10px); }
+}

@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useRef } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import {
   ArrowLeft, ChevronDown, ChevronUp, CheckCircle2, Circle,
@@ -35,7 +35,7 @@ function ProgressRing({ pct, size = 100, stroke = 8 }) {
   const circ = 2 * Math.PI * r
   const offset = circ - (pct / 100) * circ
   return (
-    <svg width={size} height={size} className="progress-ring">
+    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="progress-ring">
       <circle
         cx={size / 2} cy={size / 2} r={r}
         className="progress-ring__track"
@@ -58,9 +58,23 @@ function ProgressRing({ pct, size = 100, stroke = 8 }) {
 function QuestionItem({ question, index, isRead, onToggleRead }) {
   const [open, setOpen] = useState(false)
   const diff = DIFFICULTY[question.difficulty] || DIFFICULTY.intermediate
+  const cardRef = useRef(null)
+
+  const toggleOpen = () => {
+    const opening = !open
+    setOpen(opening)
+    // On phones, bring the opened question to the top, just below the sticky filters
+    if (opening && window.matchMedia('(max-width: 640px)').matches) {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      requestAnimationFrame(() => {
+        cardRef.current?.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' })
+      })
+    }
+  }
 
   return (
     <div
+      ref={cardRef}
       className={[
         'q-card',
         open    ? 'q-card--open' : '',
@@ -70,7 +84,7 @@ function QuestionItem({ question, index, isRead, onToggleRead }) {
     >
       <button
         className="q-card__header"
-        onClick={() => setOpen(p => !p)}
+        onClick={toggleOpen}
         aria-expanded={open}
       >
         <span className="q-card__num">{index + 1}</span>
@@ -186,6 +200,14 @@ function TopicPage() {
           <div className="topic-hero__glow" />
 
           <div className="topic-hero__left">
+            <button
+              className="topic-hero__back"
+              onClick={() => navigate('/')}
+              aria-label="Back to topics"
+            >
+              <ArrowLeft size={20} />
+            </button>
+
             <div className="topic-hero__icon-wrap">
               <i className={`${topic.devicon} topic-hero__icon`} />
             </div>
@@ -193,6 +215,9 @@ function TopicPage() {
             <div className="topic-hero__info">
               <p className="topic-hero__eyebrow">Interview Prep</p>
               <h1 className="topic-hero__name">{topic.name}</h1>
+              <p className="topic-hero__sub">
+                <strong>{done}</strong> / {total} done
+              </p>
               <div className="topic-hero__stats">
                 <div className="stat-chip">
                   <Layers size={12} />

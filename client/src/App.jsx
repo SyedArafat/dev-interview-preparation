@@ -8,6 +8,7 @@ import LoginPage from './pages/LoginPage'
 import ProfilePage from './pages/ProfilePage'
 import PracticePage from './pages/practice/PracticePage'
 import AdminLayout from './pages/admin/AdminLayout'
+import BottomNav from './components/BottomNav'
 import AdminDashboard from './pages/admin/AdminDashboard'
 import AddTopic from './pages/admin/AddTopic'
 import AddQuestion from './pages/admin/AddQuestion'
@@ -46,6 +47,7 @@ function App() {
           </Route>
         </Route>
       </Routes>
+      <BottomNav />
     </AuthProvider>
   )
 }

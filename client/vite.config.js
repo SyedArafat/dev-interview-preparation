@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { VitePWA } from 'vite-plugin-pwa'
 
 // True only when started inside the Docker container (set via docker-compose env)
 const isDocker = process.env.DOCKER === 'true'
@@ -10,7 +11,41 @@ const hmrPort = parseInt(process.env.HMR_PORT || '4444', 10)
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      includeAssets: ['apple-touch-icon.png', 'icon.svg'],
+      manifest: {
+        name: 'Dev Interview Prep',
+        short_name: 'Interview Prep',
+        description: 'Curated interview questions with spaced-repetition practice',
+        start_url: '/',
+        scope: '/',
+        display: 'standalone',
+        orientation: 'portrait',
+        background_color: '#060d1f',
+        theme_color: '#060d1f',
+        icons: [
+          { src: 'pwa-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'pwa-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'pwa-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+      },
+      workbox: {
+        navigateFallback: '/index.html',
+        // Never let the SPA fallback swallow Firebase auth handler routes
+        navigateFallbackDenylist: [/^\/__\//],
+        runtimeCaching: [
+          {
+            urlPattern: /^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net)\//,
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'cdn-assets', expiration: { maxEntries: 40, maxAgeSeconds: 60 * 60 * 24 * 30 } },
+          },
+        ],
+      },
+    }),
+  ],
   server: {
     host: true,       // bind to 0.0.0.0 — required inside Docker
     port: 3000,
