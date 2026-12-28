@@ -967,34 +967,37 @@
   .q-card--open { transform: none; }
   .q-card--done.q-card--open { opacity: 1; }
 
+  /* Meta row on top (status · number · difficulty · chevron), question below at full width */
   .q-card__header {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: auto auto auto minmax(0, 1fr) auto;
     grid-template-areas:
-      "check text chev"
-      "check diff chev";
-    column-gap: 12px;
-    row-gap: 6px;
-    align-items: start;
-    min-height: 60px;
-    padding: 14px 12px 14px 14px;
+      "check num diff . chev"
+      "text text text text text";
+    column-gap: 8px;
+    row-gap: 10px;
+    align-items: center;
+    padding: 12px 12px 16px 14px;
   }
   .q-card__header:active { background: var(--bg-card-hover); }
 
-  .q-card__num { display: none; }
-  .q-card__check { grid-area: check; padding-top: 1px; }
+  .q-card__check { grid-area: check; }
   .q-card__check svg { width: 20px; height: 20px; }
 
-  .q-card__text {
-    grid-area: text;
-    font-size: 0.95rem;
-    line-height: 1.45;
-    overflow-wrap: anywhere;
+  .q-card__num {
+    grid-area: num;
+    width: auto; height: auto;
+    margin-left: 2px;
+    background: none;
+    border: none;
+    border-radius: 0;
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
   }
+  .q-card__num::before { content: 'Q'; }
 
   .q-card__diff {
     grid-area: diff;
-    justify-self: start;
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -1002,16 +1005,18 @@
     background: none;
     font-size: 0.66rem;
   }
+  /* separator dot between number and difficulty */
   .q-card__diff::before {
     content: '';
-    width: 6px; height: 6px;
+    width: 3px; height: 3px;
+    margin-right: 2px;
     border-radius: 50%;
-    background: currentColor;
+    background: var(--text-muted);
+    opacity: 0.6;
   }
 
   .q-card__chevron {
     grid-area: chev;
-    align-self: center;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1019,6 +1024,27 @@
     border-radius: 50%;
     background: var(--bg-tag);
   }
+
+  .q-card__text {
+    grid-area: text;
+    display: block;
+    font-size: 1.02rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.011em;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+  .q-card__sub {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0;
+    color: var(--text-secondary);
+  }
+  .q-card--done .q-card__sub { color: var(--text-muted); }
 
   /* ── Answer: full reading width ── */
   .q-card__body { padding: 0 14px; }

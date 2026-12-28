@@ -13,6 +13,7 @@ import NoteEditor from '../components/NoteEditor'
 import { useTopics } from '../hooks/useTopics'
 import { useQuestions } from '../hooks/useQuestions'
 import { useProgress } from '../hooks/useProgress'
+import { splitQuestion } from '../lib/splitQuestion'
 import './TopicPage.css'
 
 /* ── Answer body ─────────────────────────────────────── */
@@ -59,6 +60,7 @@ function QuestionItem({ question, index, isRead, onToggleRead }) {
   const [open, setOpen] = useState(false)
   const diff = DIFFICULTY[question.difficulty] || DIFFICULTY.intermediate
   const cardRef = useRef(null)
+  const { title, sub } = splitQuestion(question.question)
 
   const toggleOpen = () => {
     const opening = !open
@@ -95,7 +97,10 @@ function QuestionItem({ question, index, isRead, onToggleRead }) {
             : <Circle       size={18} className="check--empty" />}
         </span>
 
-        <span className="q-card__text">{question.question}</span>
+        <span className="q-card__text">
+          <span className="q-card__title">{title}</span>
+          {sub && <>{' '}<span className="q-card__sub">{sub}</span></>}
+        </span>
 
         <span className={`q-card__diff ${diff.cls}`}>{diff.label}</span>
 
