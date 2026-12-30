@@ -25,9 +25,9 @@ function BottomNav() {
         </span>
         <span>Practice</span>
       </NavLink>
-      <NavLink to={user ? '/profile' : '/login'} className="bottom-nav__item">
+      <NavLink to="/profile" className="bottom-nav__item">
         <UserCircle size={21} />
-        <span>{user ? 'Profile' : 'Sign in'}</span>
+        <span>Profile</span>
       </NavLink>
     </nav>
   )
