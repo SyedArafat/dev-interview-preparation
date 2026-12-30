@@ -1,9 +1,10 @@
 import { useState, useRef, useEffect } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import {
-  User, Mail, Calendar, Edit3, Check, X, Camera,
+  User, Calendar, Edit3, Check, X, Camera,
   StickyNote, BookOpen, ChevronRight, Loader2,
   LogOut, ArrowLeft, FileText, Hash,
+  Brain, Smartphone, ShieldCheck, Sparkles,
 } from 'lucide-react'
 import { updateProfile } from 'firebase/auth'
 import { doc, updateDoc, serverTimestamp } from 'firebase/firestore'
@@ -18,6 +19,24 @@ const DIFF_COLOR = {
   intermediate: { bg: 'rgba(245,158,11,0.12)',  color: '#f59e0b' },
   advanced:     { bg: 'rgba(239,68,68,0.12)',   color: '#ef4444' },
 }
+
+const FEATURES = [
+  {
+    icon: StickyNote,
+    title: 'Private notes',
+    text: 'Attach your own notes to any question. Only you can see them.',
+  },
+  {
+    icon: Brain,
+    title: 'Spaced-repetition practice',
+    text: 'Review each question just before you would forget it.',
+  },
+  {
+    icon: Smartphone,
+    title: 'Synced across devices',
+    text: 'Your notes and practice schedule follow you from phone to desktop.',
+  },
+]
 
 function EditableField({ label, icon: Icon, value, onSave, placeholder }) {
   const [editing, setEditing] = useState(false)
@@ -212,19 +231,48 @@ export default function ProfilePage() {
     <div className="profile-page">
       <Header />
       <main className="container profile-main">
-        <section className="profile-signin">
-          <div className="profile-signin__icon"><User size={30} /></div>
-          <h1 className="profile-signin__title">Welcome</h1>
-          <p className="profile-signin__sub">
-            Sign in with Google to save private notes, track your progress and sync
-            spaced-repetition practice across devices.
-          </p>
-          {signInError && <p className="profile-signin__error" role="alert">{signInError}</p>}
-          <button className="profile-signin__btn" onClick={handleGoogleSignIn} disabled={signingIn}>
-            {signingIn ? <Loader2 size={18} className="spin" /> : <GoogleIcon />}
-            Continue with Google
-          </button>
-        </section>
+        <div className="auth">
+          <section className="auth__intro">
+            <span className="auth__eyebrow"><Sparkles size={13} />Free account</span>
+            <h1 className="auth__title">
+              Your interview prep, <span>saved and synced</span>
+            </h1>
+            <p className="auth__lead">
+              Sign in to keep your notes and practice schedule with you on every device.
+            </p>
+            <ul className="auth__features">
+              {FEATURES.map(({ icon: Icon, title, text }) => (
+                <li key={title} className="auth__feature">
+                  <span className="auth__feature-icon"><Icon size={18} /></span>
+                  <div>
+                    <p className="auth__feature-title">{title}</p>
+                    <p className="auth__feature-text">{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="auth__card" aria-labelledby="auth-card-title">
+            <div className="auth__logo" aria-hidden="true">&lt;/&gt;</div>
+            <h2 id="auth-card-title" className="auth__card-title">Sign in to continue</h2>
+            <p className="auth__card-sub">Use your Google account. There is no password to remember.</p>
+
+            {signInError && <p className="auth__error" role="alert">{signInError}</p>}
+
+            <button className="auth__google" onClick={handleGoogleSignIn} disabled={signingIn}>
+              {signingIn ? <Loader2 size={18} className="spin" /> : <GoogleIcon />}
+              <span>{signingIn ? 'Signing in…' : 'Continue with Google'}</span>
+            </button>
+
+            <p className="auth__fine">
+              <ShieldCheck size={15} />
+              <span>We only store your name, email and profile photo. Your notes stay private to you.</span>
+            </p>
+
+            <Link to="/" className="auth__skip">Keep browsing without an account</Link>
+          </section>
+        </div>
       </main>
     </div>
   )
@@ -261,46 +309,48 @@ export default function ProfilePage() {
 
         <div className="profile-layout">
           <aside className="profile-sidebar">
-            <AvatarSection user={user} onUpdatePhoto={handleUpdatePhoto} />
-            <div className="profile-identity">
-              <h1 className="profile-name">{user.displayName || 'Your Name'}</h1>
-              <p className="profile-email">{user.email}</p>
-            </div>
-            <div className="profile-stats">
-              <div className="profile-stat">
-                <span className="profile-stat__val">{notes.length}</span>
-                <span className="profile-stat__label">Notes</span>
+            <div className="profile-sidebar__cover" aria-hidden="true" />
+            <div className="profile-sidebar__body">
+              <AvatarSection user={user} onUpdatePhoto={handleUpdatePhoto} />
+              <div className="profile-identity">
+                <h1 className="profile-name">{user.displayName || 'Your Name'}</h1>
+                <p className="profile-email">{user.email}</p>
               </div>
-              <div className="profile-stat-divider" />
-              <div className="profile-stat">
-                <span className="profile-stat__val">{doneCount}</span>
-                <span className="profile-stat__label">Done</span>
-              </div>
-            </div>
-            <div className="profile-fields">
-              <EditableField
-                label="Display name" icon={User}
-                value={user.displayName || ''}
-                onSave={handleUpdateName}
-                placeholder="Add your name..."
-              />
-              <div className="profile-field">
-                <span className="profile-field__label"><Mail size={13} />Email</span>
-                <div className="profile-field__view-row">
-                  <span className="profile-field__value profile-field__value--muted">{user.email}</span>
+              <div className="profile-stats">
+                <div className="profile-stat">
+                  <span className="profile-stat__icon"><StickyNote size={15} /></span>
+                  <div className="profile-stat__text">
+                    <span className="profile-stat__val">{notes.length}</span>
+                    <span className="profile-stat__label">Notes</span>
+                  </div>
+                </div>
+                <div className="profile-stat">
+                  <span className="profile-stat__icon profile-stat__icon--green"><Check size={15} /></span>
+                  <div className="profile-stat__text">
+                    <span className="profile-stat__val">{doneCount}</span>
+                    <span className="profile-stat__label">Done</span>
+                  </div>
                 </div>
               </div>
-              <div className="profile-field">
-                <span className="profile-field__label"><Calendar size={13} />Joined</span>
-                <div className="profile-field__view-row">
-                  <span className="profile-field__value profile-field__value--muted">{joinDate}</span>
+              <div className="profile-fields">
+                <EditableField
+                  label="Display name" icon={User}
+                  value={user.displayName || ''}
+                  onSave={handleUpdateName}
+                  placeholder="Add your name..."
+                />
+                <div className="profile-field">
+                  <span className="profile-field__label"><Calendar size={13} />Joined</span>
+                  <div className="profile-field__view-row">
+                    <span className="profile-field__value profile-field__value--muted">{joinDate}</span>
+                  </div>
                 </div>
               </div>
+              {saveError && <p className="profile-error">{saveError}</p>}
+              <button className="profile-signout-btn" onClick={() => { signOut(); navigate('/') }}>
+                <LogOut size={14} />Sign out
+              </button>
             </div>
-            {saveError && <p className="profile-error">{saveError}</p>}
-            <button className="profile-signout-btn" onClick={() => { signOut(); navigate('/') }}>
-              <LogOut size={14} />Sign out
-            </button>
           </aside>
 
           <div className="profile-content">
