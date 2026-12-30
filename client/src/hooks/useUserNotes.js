@@ -8,13 +8,15 @@ import { db } from '../lib/firebase'
  */
 export function useUserNotes(userId) {
   const [notes,   setNotes]   = useState([])
-  const [loading, setLoading] = useState(false)
+  // The user whose notes are currently loaded. Deriving `loading` from this
+  // means it is already true on the first render for a new user, so the
+  // "no notes" empty state never flashes before the fetch starts.
+  const [loadedFor, setLoadedFor] = useState(null)
   const [error,   setError]   = useState(null)
 
   useEffect(() => {
-    if (!userId) { setNotes([]); return }
+    if (!userId) { setNotes([]); setLoadedFor(null); return }
     let cancelled = false
-    setLoading(true)
 
     async function load() {
       try {
@@ -48,13 +50,15 @@ export function useUserNotes(userId) {
       } catch (err) {
         if (!cancelled) setError(err)
       } finally {
-        if (!cancelled) setLoading(false)
+        if (!cancelled) setLoadedFor(userId)
       }
     }
 
     load()
     return () => { cancelled = true }
   }, [userId])
+
+  const loading = Boolean(userId) && loadedFor !== userId
 
   return { notes, loading, error }
 }

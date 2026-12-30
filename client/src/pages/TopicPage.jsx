@@ -10,6 +10,7 @@ import rehypeHighlight from 'rehype-highlight'
 import 'highlight.js/styles/atom-one-dark.css'
 import Header from '../components/Header'
 import NoteEditor from '../components/NoteEditor'
+import { Skeleton, LoadingRegion } from '../components/Loader'
 import { useTopics } from '../hooks/useTopics'
 import { useQuestions } from '../hooks/useQuestions'
 import { useProgress } from '../hooks/useProgress'
@@ -139,12 +140,56 @@ function QuestionItem({ question, index, isRead, onToggleRead }) {
   )
 }
 
+/* ── Loading placeholders ────────────────────────────── */
+const SKELETON_WIDTHS = [78, 62, 88, 70, 55, 83, 66, 74]
+
+function QuestionListSkeleton({ count = 7 }) {
+  return (
+    <LoadingRegion label="Loading questions" className="q-skel-list">
+      {Array.from({ length: count }, (_, i) => (
+        <div key={i} className="q-skel">
+          <Skeleton w={26} h={26} r={6} />
+          <Skeleton w={20} h={20} r="50%" />
+          <div className="q-skel__text">
+            <Skeleton h={13} w={`${SKELETON_WIDTHS[i % SKELETON_WIDTHS.length]}%`} />
+          </div>
+          <Skeleton className="q-skel__badge" />
+        </div>
+      ))}
+    </LoadingRegion>
+  )
+}
+
+function TopicPageSkeleton() {
+  return (
+    <>
+      <LoadingRegion label="Loading topic" className="topic-skel">
+        <Skeleton className="topic-skel__back" />
+        <div className="topic-skel__hero">
+          <Skeleton className="topic-skel__icon" />
+          <div className="topic-skel__info">
+            <Skeleton className="topic-skel__eyebrow" />
+            <Skeleton className="topic-skel__name" />
+            <Skeleton className="topic-skel__sub" />
+          </div>
+          <Skeleton className="topic-skel__ring" />
+        </div>
+        <div className="topic-skel__controls">
+          <Skeleton className="topic-skel__search" />
+          <Skeleton className="topic-skel__tabs" />
+        </div>
+      </LoadingRegion>
+      <QuestionListSkeleton />
+    </>
+  )
+}
+
 /* ── Page ────────────────────────────────────────────── */
 function TopicPage() {
   const { topicId }   = useParams()
   const navigate      = useNavigate()
   const { isRead, toggleRead, getTopicProgress } = useProgress()
-  const { topics } = useTopics()
+  const { topics, loading: topicsLoading } = useTopics()
   const { questions, loading: questionsLoading, error: questionsError } = useQuestions(topicId)
 
 
@@ -173,6 +218,18 @@ function TopicPage() {
   }, [questions, diffFilter, search])
 
   const hasFilter = diffFilter !== 'all' || search.trim()
+
+  /* Topics still loading: we can't tell "not found" from "not loaded yet" */
+  if (topicsLoading) {
+    return (
+      <div className="topic-page">
+        <Header />
+        <main className="container topic-main">
+          <TopicPageSkeleton />
+        </main>
+      </div>
+    )
+  }
 
   /* 404 */
   if (!topic) {
@@ -318,7 +375,7 @@ function TopicPage() {
         {/* ── Questions ───────────────────────────────── */}
         <section className="questions-list" aria-label="Questions">
           {questionsLoading ? (
-            <div className="q-loading">Loading questions…</div>
+            <QuestionListSkeleton />
           ) : questionsError ? (
             <div className="q-error">Failed to load questions. Please try again.</div>
           ) : filtered.length === 0 ? (

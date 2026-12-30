@@ -9,6 +9,7 @@ import {
 import { ArrowLeft, CheckCircle2 } from 'lucide-react'
 import { db } from '../../lib/firebase'
 import { useTheme } from '../../hooks/useTheme'
+import { FormSkeleton } from '../../components/Loader'
 import './AddTopic.css'
 import './AddQuestion.css'
 
@@ -100,7 +101,7 @@ export default function EditQuestion() {
   if (fetching) {
     return (
       <div className="form-page">
-        <div className="loader">Loading question...</div>
+        <FormSkeleton label="Loading question" />
       </div>
     )
   }

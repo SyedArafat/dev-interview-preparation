@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { getDocs, collection, query, orderBy } from 'firebase/firestore'
 import { ArrowLeft, Search, Edit2, Trash2, AlertCircle } from 'lucide-react'
 import { db } from '../../lib/firebase'
+import { TableSkeleton } from '../../components/Loader'
 import './ManageTopics.css'
 
 export default function ManageTopics() {
@@ -65,7 +66,7 @@ export default function ManageTopics() {
   if (loading) {
     return (
       <div className="form-page form-page--wide">
-        <div className="loader">Loading topics...</div>
+        <TableSkeleton label="Loading topics" />
       </div>
     )
   }

@@ -20,6 +20,36 @@
         document.documentElement.setAttribute('data-theme', preferred);
       })();
     </script>
+    <!-- Boot splash: shown until the app bundle has loaded, then React replaces it.
+         Mirrors AppLoader in src/components/Loader.css. -->
+    <style>
+      html { background: #060d1f; }
+      html[data-theme="light"] { background: #f1f5fb; }
+      body { margin: 0; }
+      .boot {
+        min-height: 100vh; min-height: 100dvh;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+        color: #8b9ab5;
+        font: 500 14px system-ui, -apple-system, 'Segoe UI', sans-serif;
+      }
+      [data-theme="light"] .boot { color: #475569; }
+      .boot__mark { position: relative; width: 84px; height: 84px; display: grid; place-items: center; }
+      .boot__ring {
+        position: absolute; inset: 0; box-sizing: border-box; border-radius: 50%;
+        border: 3px solid rgba(255, 255, 255, 0.14);
+        border-top-color: #6366f1; border-right-color: #818cf8;
+        animation: boot-spin 0.9s linear infinite;
+      }
+      [data-theme="light"] .boot__ring { border-color: rgba(0, 0, 0, 0.15); border-top-color: #6366f1; border-right-color: #4f46e5; }
+      .boot__logo {
+        width: 50px; height: 50px; border-radius: 15px; display: grid; place-items: center;
+        background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff;
+        font: 700 15px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        box-shadow: 0 8px 22px rgba(99, 102, 241, 0.35);
+      }
+      @keyframes boot-spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .boot__ring { animation-duration: 2.4s; } }
+    </style>
     <!-- Tech brand icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" />
     <!-- Typography: Plus Jakarta Sans (ui-ux-pro-max #1 SaaS font) -->
@@ -28,7 +58,15 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="boot" role="status" aria-live="polite">
+        <div class="boot__mark" aria-hidden="true">
+          <span class="boot__ring"></span>
+          <span class="boot__logo">&lt;/&gt;</span>
+        </div>
+        <span>Loading…</span>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

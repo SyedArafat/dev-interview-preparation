@@ -12,6 +12,7 @@ import { auth, db } from '../lib/firebase'
 import { useAuth } from '../contexts/AuthContext'
 import { useUserNotes } from '../hooks/useUserNotes'
 import Header from '../components/Header'
+import { AppLoader, LoadingRegion, Skeleton } from '../components/Loader'
 import './ProfilePage.css'
 
 const DIFF_COLOR = {
@@ -185,6 +186,23 @@ function NoteCard({ note }) {
   )
 }
 
+function NotesSkeleton() {
+  return (
+    <LoadingRegion label="Loading notes" className="profile-notes-list">
+      {[72, 54, 86].map(width => (
+        <div key={width} className="note-skel">
+          <div className="note-skel__meta">
+            <Skeleton w={72} h={20} r={999} />
+            <Skeleton w={88} h={20} r={999} />
+          </div>
+          <Skeleton h={14} w={`${width}%`} />
+          <Skeleton className="note-skel__body" />
+        </div>
+      ))}
+    </LoadingRegion>
+  )
+}
+
 function GoogleIcon() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
@@ -223,7 +241,7 @@ export default function ProfilePage() {
   if (authLoading) return (
     <div className="profile-page">
       <Header />
-      <div className="profile-loading"><Loader2 size={24} className="spin" /></div>
+      <AppLoader label="Loading your profile…" />
     </div>
   )
 
@@ -372,7 +390,7 @@ export default function ProfilePage() {
 
             {activeTab === 'notes' && (
               notesLoading
-                ? <div className="profile-tab-loading"><Loader2 size={20} className="spin" /><span>Loading notes...</span></div>
+                ? <NotesSkeleton />
                 : notes.length === 0
                   ? (
                     <div className="profile-empty">

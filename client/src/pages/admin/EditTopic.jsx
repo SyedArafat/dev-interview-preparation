@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { doc, getDoc, updateDoc, serverTimestamp } from 'firebase/firestore'
 import { ArrowLeft, CheckCircle2, Palette, Eye } from 'lucide-react'
 import { db } from '../../lib/firebase'
+import { FormSkeleton } from '../../components/Loader'
 import './AddTopic.css'
 
 const CATEGORIES = [
@@ -101,7 +102,7 @@ export default function EditTopic() {
   if (fetching) {
     return (
       <div className="form-page">
-        <div className="loader">Loading topic...</div>
+        <FormSkeleton label="Loading topic" />
       </div>
     )
   }

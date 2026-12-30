@@ -1,0 +1,160 @@
+/* ── Skeleton primitive ───────────────────────────────── */
+.sk {
+  --sk-shine: rgba(255, 255, 255, 0.07);
+  display: block;
+  flex-shrink: 0;
+  max-width: 100%;
+  border-radius: 8px;
+  background-color: var(--bg-tag);
+  background-image: linear-gradient(100deg, transparent 30%, var(--sk-shine) 50%, transparent 70%);
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  animation: sk-shimmer 1.6s ease-in-out infinite;
+}
+
+[data-theme="light"] .sk { --sk-shine: rgba(255, 255, 255, 0.85); }
+
+@keyframes sk-shimmer {
+  from { background-position: 150% 0; }
+  to   { background-position: -50% 0; }
+}
+
+/* Placeholders stay invisible for a moment so fast loads don't flicker */
+.sk-region { animation: sk-in 0.25s ease 0.12s both; }
+.sk-region__body { display: contents; }
+
+@keyframes sk-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.sk-label {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Branded loader ───────────────────────────────────── */
+.app-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 60vh;
+  padding: 24px;
+  animation: sk-in 0.25s ease 0.12s both;
+}
+
+.app-loader--full { min-height: 100vh; min-height: 100dvh; background: var(--bg-page); }
+
+.app-loader__mark {
+  position: relative;
+  width: 84px; height: 84px;
+  display: grid;
+  place-items: center;
+}
+
+.app-loader__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid var(--border-hover);
+  border-top-color: var(--accent);
+  border-right-color: var(--accent-hover);
+  animation: app-loader-spin 0.9s linear infinite;
+}
+
+.app-loader__logo {
+  width: 50px; height: 50px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #fff;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+  box-shadow: 0 8px 22px rgba(99, 102, 241, 0.35);
+  animation: app-loader-pulse 1.8s ease-in-out infinite;
+}
+
+.app-loader__label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+@keyframes app-loader-spin { to { transform: rotate(360deg); } }
+
+@keyframes app-loader-pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(0.94); }
+}
+
+/* ── Admin: table placeholder ─────────────────────────── */
+.sk-table { display: flex; flex-direction: column; gap: 20px; }
+
+.sk-table__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.sk-table__title  { width: 200px; height: 26px; }
+.sk-table__search { width: 280px; height: 40px; border-radius: 10px; }
+
+.sk-table__rows {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.sk-table__row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.sk-table__row:last-child { border-bottom: 0; }
+
+.sk-table__thumb  { width: 36px; height: 36px; border-radius: 10px; }
+.sk-table__text   { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.sk-table__pill   { width: 84px; height: 22px; border-radius: 999px; }
+.sk-table__action { width: 32px; height: 32px; border-radius: 8px; }
+
+/* ── Admin: form placeholder ──────────────────────────── */
+.sk-form { display: flex; flex-direction: column; gap: 22px; }
+
+.sk-form__title  { width: 240px; height: 28px; }
+.sk-form__sub    { width: 320px; height: 12px; margin-top: -10px; }
+.sk-form__field  { display: flex; flex-direction: column; gap: 9px; }
+.sk-form__input  { width: 100%; height: 44px; border-radius: 10px; }
+.sk-form__input--tall { height: 180px; }
+.sk-form__button { width: 150px; height: 44px; border-radius: 10px; }
+
+@media (max-width: 640px) {
+  .sk-table__search { width: 100%; }
+  .sk-table__pill { display: none; }
+  .sk-table__row { padding: 12px; gap: 10px; }
+  .sk-form__button { width: 100%; }
+}
+
+/* A sweep and a spin are large movements: keep the shapes, drop the motion */
+@media (prefers-reduced-motion: reduce) {
+  .sk { animation: none; background-image: none; }
+  .sk-region,
+  .app-loader { animation: none; }
+  .app-loader__logo { animation: none; }
+  .app-loader__ring { animation-duration: 2.4s; }
+}
+

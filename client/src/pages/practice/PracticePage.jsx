@@ -1,6 +1,7 @@
 import { useState, useCallback } from 'react'
-import { Loader2, Brain } from 'lucide-react'
+import { Brain } from 'lucide-react'
 import Header from '../../components/Header'
+import { AppLoader, LoadingRegion, Skeleton } from '../../components/Loader'
 import { useAuth } from '../../contexts/AuthContext'
 import { useTopics } from '../../hooks/useTopics'
 import { useAllQuestions } from '../../hooks/useAllQuestions'
@@ -22,9 +23,28 @@ function SignInPrompt({ onSignIn }) {
   )
 }
 
-function Loading() {
+/* Mirrors PracticeSetup so nothing jumps when the real screen arrives */
+function SetupSkeleton() {
   return (
-    <div className="practice-loading"><Loader2 size={22} className="spin" /> Loading…</div>
+    <LoadingRegion label="Loading practice" className="practice-setup">
+      <div className="practice-skel__head">
+        <Skeleton className="practice-skel__title" />
+        <Skeleton className="practice-skel__sub" />
+      </div>
+      <div className="practice-stats">
+        {[0, 1, 2].map(i => <Skeleton key={i} className="practice-skel__stat" />)}
+      </div>
+      <div className="practice-panel">
+        <Skeleton w={64} h={11} className="practice-skel__label" />
+        <div className="practice-modes">
+          {[0, 1, 2].map(i => <Skeleton key={i} className="practice-skel__mode" />)}
+        </div>
+      </div>
+      <div className="practice-panel practice-filters">
+        {[0, 1, 2].map(i => <Skeleton key={i} className="practice-skel__field" />)}
+      </div>
+      <Skeleton className="practice-skel__start" />
+    </LoadingRegion>
   )
 }
 
@@ -43,7 +63,7 @@ function PracticeApp({ user }) {
   if (error) {
     return <p className="practice-error">Couldn&apos;t load practice data. Check your connection and try again.</p>
   }
-  if (topicsLoading || questionsLoading || reviewsLoading) return <Loading />
+  if (topicsLoading || questionsLoading || reviewsLoading) return <SetupSkeleton />
 
   if (session) {
     return (
@@ -77,7 +97,7 @@ function PracticePage() {
     <div className="practice-page">
       <Header />
       <main className="container practice-main">
-        {loading ? <Loading /> : user ? <PracticeApp user={user} /> : <SignInPrompt onSignIn={signInWithGoogle} />}
+        {loading ? <AppLoader label="Loading practice…" /> : user ? <PracticeApp user={user} /> : <SignInPrompt onSignIn={signInWithGoogle} />}
       </main>
     </div>
   )

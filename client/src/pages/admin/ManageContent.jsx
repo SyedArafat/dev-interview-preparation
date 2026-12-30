@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { getDocs, collection, query, orderBy } from 'firebase/firestore'
 import { ArrowLeft, Search, Edit2, Trash2, AlertCircle, ChevronDown, ChevronRight } from 'lucide-react'
 import { db } from '../../lib/firebase'
+import { TableSkeleton } from '../../components/Loader'
 import './ManageContent.css'
 
 export default function ManageContent() {
@@ -94,7 +95,7 @@ export default function ManageContent() {
   if (loading) {
     return (
       <div className="form-page form-page--wide">
-        <div className="loader">Loading content...</div>
+        <TableSkeleton label="Loading content" />
       </div>
     )
   }

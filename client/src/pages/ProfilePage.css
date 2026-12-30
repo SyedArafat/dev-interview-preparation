@@ -355,23 +355,16 @@
 .profile-tab--active .profile-tab__count { background: var(--accent); color: #fff; }
 
 /* ── Loading ── */
-.profile-loading {
+.note-skel {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 60vh;
-  color: var(--text-secondary);
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
 }
-
-.profile-tab-loading {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  justify-content: center;
-  padding: 56px 24px;
-  color: var(--text-secondary);
-  font-size: 0.875rem;
-}
+.note-skel__meta { display: flex; gap: 7px; }
+.note-skel__body { width: 100%; height: 64px; border-radius: 10px; }
 
 .spin { animation: profile-spin 0.7s linear infinite; }
 @keyframes profile-spin { to { transform: rotate(360deg); } }

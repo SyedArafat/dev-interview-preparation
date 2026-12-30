@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { getDocs, collection, query, limit, orderBy, startAfter, where, getCountFromServer } from 'firebase/firestore'
 import { ArrowLeft, Search, Edit2, Trash2, AlertCircle, X, ChevronDown, RotateCcw } from 'lucide-react'
 import { db } from '../../lib/firebase'
+import { TableSkeleton } from '../../components/Loader'
 import './ManageQuestions.css'
 
 // ─── CONFIG ──────────────────────────────────────
@@ -256,7 +257,7 @@ export default function ManageQuestions() {
   if (loading) {
     return (
       <div className="form-page form-page--wide">
-        <div className="loader">Loading questions...</div>
+        <TableSkeleton label="Loading questions" />
       </div>
     )
   }
