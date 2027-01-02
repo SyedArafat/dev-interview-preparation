@@ -517,6 +517,7 @@
 }
 
 .auth__intro { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; min-width: 0; }
+.auth__heading { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; min-width: 0; }
 
 .auth__eyebrow {
   display: inline-flex;
@@ -696,13 +697,17 @@
 
   .auth {
     grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
+    grid-template-areas: "heading" "signin" "benefits";
+    gap: 24px;
     max-width: 480px;
     min-height: 0;
     padding-top: 8px;
   }
-  /* Put the sign-in button within reach before the feature list */
-  .auth__card { order: -1; }
+  /* Keep the introduction above the action, with benefits below on smaller screens. */
+  .auth__intro { display: contents; }
+  .auth__heading { grid-area: heading; }
+  .auth__card { grid-area: signin; min-width: 0; }
+  .auth__features { grid-area: benefits; margin-top: 0; }
 }
 
 @media (max-width: 640px) {
@@ -724,11 +729,30 @@
   .note-card__body { padding: 0 12px 12px; }
   .profile-empty { padding: 48px 20px; }
 
-  .auth { gap: 28px; }
-  .auth__card { padding: 32px 20px 24px; border-radius: var(--radius-lg); }
+  .auth { gap: 20px; padding-top: 4px; }
+  .auth__heading { gap: 12px; }
+  .auth__eyebrow { font-size: 0.68rem; padding: 4px 10px; }
+  .auth__title { font-size: clamp(1.65rem, 6vw, 2rem); line-height: 1.2; max-width: 22ch; }
+  .auth__lead { font-size: 0.9rem; line-height: 1.6; }
+  .auth__card {
+    gap: 10px;
+    padding: 24px 20px 12px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+  }
+  .auth__logo { display: none; }
   .auth__card-title { font-size: 1.25rem; }
-  .auth__google { min-height: 52px; }
-  .auth__lead { font-size: 0.95rem; }
+  .auth__card-sub { font-size: 0.85rem; }
+  .auth__google { min-height: 52px; margin-top: 6px; padding: 0 12px; font-size: 0.9rem; }
+  .auth__google svg { flex-shrink: 0; }
+  .auth__fine { margin-top: 4px; padding-top: 14px; }
+  .auth__skip { min-height: 44px; justify-content: center; text-align: center; line-height: 1.5; }
+  .auth__features { gap: 0; }
+  .auth__feature { gap: 12px; padding: 14px 0; }
+  .auth__feature + .auth__feature { border-top: 1px solid var(--border); }
+  .auth__feature-icon { width: 36px; height: 36px; border-radius: 10px; box-shadow: none; }
+  .auth__feature-title { font-size: 0.85rem; margin-bottom: 3px; }
+  .auth__feature-text { font-size: 0.8rem; line-height: 1.55; }
 }
 
 @media (prefers-reduced-motion: reduce) {

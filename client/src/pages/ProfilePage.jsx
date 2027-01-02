@@ -251,17 +251,19 @@ export default function ProfilePage() {
       <main className="container profile-main">
         <div className="auth">
           <section className="auth__intro">
-            <span className="auth__eyebrow"><Sparkles size={13} />Free account</span>
-            <h1 className="auth__title">
-              Your interview prep, <span>saved and synced</span>
-            </h1>
-            <p className="auth__lead">
-              Sign in to keep your notes and practice schedule with you on every device.
-            </p>
-            <ul className="auth__features">
+            <div className="auth__heading">
+              <span className="auth__eyebrow"><Sparkles size={13} aria-hidden="true" />Free account</span>
+              <h1 className="auth__title">
+                Your interview prep, <span>saved and synced</span>
+              </h1>
+              <p className="auth__lead">
+                Sign in to keep your notes and practice schedule with you on every device.
+              </p>
+            </div>
+            <ul className="auth__features" aria-label="Account benefits">
               {FEATURES.map(({ icon: Icon, title, text }) => (
                 <li key={title} className="auth__feature">
-                  <span className="auth__feature-icon"><Icon size={18} /></span>
+                  <span className="auth__feature-icon"><Icon size={18} aria-hidden="true" /></span>
                   <div>
                     <p className="auth__feature-title">{title}</p>
                     <p className="auth__feature-text">{text}</p>
@@ -278,13 +280,13 @@ export default function ProfilePage() {
 
             {signInError && <p className="auth__error" role="alert">{signInError}</p>}
 
-            <button className="auth__google" onClick={handleGoogleSignIn} disabled={signingIn}>
-              {signingIn ? <Loader2 size={18} className="spin" /> : <GoogleIcon />}
+            <button className="auth__google" onClick={handleGoogleSignIn} disabled={signingIn} aria-busy={signingIn}>
+              {signingIn ? <Loader2 size={18} className="spin" aria-hidden="true" /> : <GoogleIcon />}
               <span>{signingIn ? 'Signing in…' : 'Continue with Google'}</span>
             </button>
 
             <p className="auth__fine">
-              <ShieldCheck size={15} />
+              <ShieldCheck size={15} aria-hidden="true" />
               <span>We only store your name, email and profile photo. Your notes stay private to you.</span>
             </p>
 
